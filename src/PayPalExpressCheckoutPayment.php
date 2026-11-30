@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\PaymentPaypal;
 
+use RuntimeException;
 use Override;
 use GuzzleHttp\Client;
 use SilverStripe\Control\Controller;
@@ -143,12 +144,10 @@ class PayPalExpressCheckoutPayment extends EcommercePayment
     public function processPayment($data, $form)
     {
         // Validate API credentials
-        if (
-            !$this->Config()->get('API_UserName') ||
-            !$this->Config()->get('API_Password') ||
-            !$this->Config()->get('API_Signature')
-        ) {
-            user_error('You are attempting to make a payment without the necessary credentials set', E_USER_ERROR);
+        if (!$this->Config()->get('API_UserName') ||
+        !$this->Config()->get('API_Password') ||
+        !$this->Config()->get('API_Signature')) {
+            throw new RuntimeException('You are attempting to make a payment without the necessary credentials set');
         }
 
         // Prepare payment data
