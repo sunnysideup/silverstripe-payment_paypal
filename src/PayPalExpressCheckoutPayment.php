@@ -33,7 +33,7 @@ use Sunnysideup\Ecommerce\Money\Payment\PaymentResults\EcommercePaymentProcessin
 class PayPalExpressCheckoutPayment extends EcommercePayment
 {
     // Configuration
-    private static $debug = true;
+    private static $debug = false;
 
     private static $continue_button_text = 'Continue to PayPal';
 
@@ -106,7 +106,7 @@ class PayPalExpressCheckoutPayment extends EcommercePayment
                 'Root.Advanced',
                 LiteralField::create(
                     $field . '_debug',
-                    '<h2>' . $field . '</h2><pre>' . $this->$field . '</pre>'
+                    '<h2>' . $field . '</h2><pre>' . htmlspecialchars((string) $this->$field) . '</pre>'
                 )
             );
         }
@@ -284,7 +284,6 @@ class PayPalExpressCheckoutPayment extends EcommercePayment
 Mode: ' . $mode) .
                 "\nAPI url: " . $this->getApiEndpoint() .
                 "\nRedirect url: " . $this->getPayPalURL($response['TOKEN']) .
-                "\nUsername: " . $this->Config()->get('API_UserName') .
                 "\nPassword: ***" . strlen((string) $this->Config()->get('API_Password')) . ' characters' .
                 "\nSignature: ***" . strlen((string) $this->Config()->get('API_Signature')) . ' characters' .
                 "\nRequest Data: " . print_r($data, true) .
@@ -447,7 +446,7 @@ Mode: ' . $mode) .
         ];
 
         if (Config::inst()->get(PayPalExpressCheckoutPayment::class, 'debug')) {
-            $this->addDebugInfo('STANDARD POSTING FIELDS: ' . print_r($postfields, 1));
+            $this->addDebugInfo('STANDARD POSTING FIELDS: ' . print_r(array_merge($postfields, ['PWD' => '***', 'SIGNATURE' => '***', 'USER' => '***']), 1));
             $this->addDebugInfo('ADDITIONAL POSTING FIELDS: ' . print_r($data, 1));
             $this->addDebugInfo('SENDING TO: ' . $this->getApiEndpoint());
         }
