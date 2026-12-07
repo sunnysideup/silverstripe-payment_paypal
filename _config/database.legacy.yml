@@ -1,4 +1,4 @@
-SilverStripe\ORM\DatabaseAdmin:
+SilverStripe\Dev\Command\DbBuild:
   classname_value_remapping:
     PayPalExpressCheckoutPayment_Handler: Sunnysideup\PaymentPayPal\PayPalExpressCheckoutPaymentHandler
     PayPalExpressCheckoutPayment: Sunnysideup\PaymentPayPal\PayPalExpressCheckoutPayment
